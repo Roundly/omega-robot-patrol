@@ -1,0 +1,772 @@
+<mujoco model="Omega Robot | Patrol">
+  <!-- Competition reconstruction. OpenArm visual meshes adapted from Enactic under Apache-2.0. See openarm/README.md. -->
+  <compiler angle="radian" autolimits="true" />
+  <option timestep=".002" integrator="implicitfast" />
+  <statistic center="0 0 .735" extent="1.9" />
+  <visual>
+    <global azimuth="147" elevation="-17" />
+  </visual>
+  <default>
+    <joint damping="0.3" armature="0.012" />
+    <geom contype="2" conaffinity="1" density="330" friction=".9 .02 .002" />
+  </default>
+  <asset>
+    <material name="black" rgba=".09 .11 .14 1" specular="0.4" />
+    <material name="ivory" rgba=".94 .95 .975 1" specular="0.4" />
+    <material name="alloy" rgba=".71 .748 .79 1" specular="0.4" />
+    <material name="steel" rgba=".34 .39 .44 1" specular="0.4" />
+    <material name="lens" rgba=".08 .35 .47 1" specular="0.4" />
+    <material name="floor" rgba=".86 .9 .95 1" specular="0.4" />
+    <material name="ra_shell" rgba=".73 .77 .82 1" shininess="0.28" specular="0.24" emission="0" />
+    <material name="ra_rim" rgba=".48 .54 .62 1" shininess="0.28" specular="0.24" emission="0" />
+    <material name="ra_silver" rgba=".82 .85 .88 1" shininess="0.28" specular="0.85" emission="0" />
+    <material name="ra_belt" rgba=".18 .21 .245 1" shininess="0.28" specular="0.24" emission="0" />
+    <material name="ra_lid" rgba=".105 .128 .159 1" shininess="0.28" specular="0.24" emission="0" />
+    <material name="ra_seal" rgba=".027 .036 .047 1" shininess="0.28" specular="0.24" emission="0" />
+    <material name="ra_tread" rgba=".073 .084 .098 1" shininess="0.28" specular="0.24" emission="0" />
+    <material name="ra_glass" rgba=".035 .094 .132 1" shininess="0.72" specular="0.85" emission="0" />
+    <material name="ra_opt" rgba=".25 .71 .90 1" shininess="0.72" specular="0.24" emission="0.3" />
+    <material name="ra_red" rgba=".86 .13 .05 1" shininess="0.28" specular="0.24" emission="0.3" />
+    <material name="ra_warm" rgba="1 .72 .28 1" shininess="0.28" specular="0.24" emission="0.3" />
+    <mesh name="ra_keel" vertex="0.232 0.07 0.047 0.2310866 0.0745922 0.047 0.2284853 0.07848528 0.047 0.2245922 0.08108655 0.047 0.22 0.082 0.047 -0.22 0.082 0.047 -0.2245922 0.08108655 0.047 -0.2284853 0.07848528 0.047 -0.2310866 0.0745922 0.047 -0.232 0.07 0.047 -0.232 -0.07 0.047 -0.2310866 -0.0745922 0.047 -0.2284853 -0.07848528 0.047 -0.2245922 -0.08108655 0.047 -0.22 -0.082 0.047 0.22 -0.082 0.047 0.2245922 -0.08108655 0.047 0.2284853 -0.07848528 0.047 0.2310866 -0.0745922 0.047 0.232 -0.07 0.047 0.258 0.074 0.059 0.2569343 0.07935757 0.059 0.2538995 0.08389949 0.059 0.2493576 0.08693431 0.059 0.244 0.088 0.059 -0.244 0.088 0.059 -0.2493576 0.08693431 0.059 -0.2538995 0.08389949 0.059 -0.2569343 0.07935757 0.059 -0.258 0.074 0.059 -0.258 -0.074 0.059 -0.2569343 -0.07935757 0.059 -0.2538995 -0.08389949 0.059 -0.2493576 -0.08693431 0.059 -0.244 -0.088 0.059 0.244 -0.088 0.059 0.2493576 -0.08693431 0.059 0.2538995 -0.08389949 0.059 0.2569343 -0.07935757 0.059 0.258 -0.074 0.059 0.263 0.074 0.137 0.2618582 0.07974025 0.137 0.2586066 0.0846066 0.137 0.2537403 0.08785819 0.137 0.248 0.089 0.137 -0.248 0.089 0.137 -0.2537403 0.08785819 0.137 -0.2586066 0.0846066 0.137 -0.2618582 0.07974025 0.137 -0.263 0.074 0.137 -0.263 -0.074 0.137 -0.2618582 -0.07974025 0.137 -0.2586066 -0.0846066 0.137 -0.2537403 -0.08785819 0.137 -0.248 -0.089 0.137 0.248 -0.089 0.137 0.2537403 -0.08785819 0.137 0.2586066 -0.0846066 0.137 0.2618582 -0.07974025 0.137 0.263 -0.074 0.137" />
+    <mesh name="ra_sills" vertex="0.115 0.216 0.055 0.1138582 0.2217403 0.055 0.1106066 0.2266066 0.055 0.1057403 0.2298582 0.055 0.1 0.231 0.055 -0.1 0.231 0.055 -0.1057403 0.2298582 0.055 -0.1106066 0.2266066 0.055 -0.1138582 0.2217403 0.055 -0.115 0.216 0.055 -0.115 -0.216 0.055 -0.1138582 -0.2217403 0.055 -0.1106066 -0.2266066 0.055 -0.1057403 -0.2298582 0.055 -0.1 -0.231 0.055 0.1 -0.231 0.055 0.1057403 -0.2298582 0.055 0.1106066 -0.2266066 0.055 0.1138582 -0.2217403 0.055 0.115 -0.216 0.055 0.119 0.219 0.068 0.1174776 0.2266537 0.068 0.1131421 0.2331421 0.068 0.1066537 0.2374776 0.068 0.099 0.239 0.068 -0.099 0.239 0.068 -0.1066537 0.2374776 0.068 -0.1131421 0.2331421 0.068 -0.1174776 0.2266537 0.068 -0.119 0.219 0.068 -0.119 -0.219 0.068 -0.1174776 -0.2266537 0.068 -0.1131421 -0.2331421 0.068 -0.1066537 -0.2374776 0.068 -0.099 -0.239 0.068 0.099 -0.239 0.068 0.1066537 -0.2374776 0.068 0.1131421 -0.2331421 0.068 0.1174776 -0.2266537 0.068 0.119 -0.219 0.068 0.119 0.222 0.139 0.1174776 0.2296537 0.139 0.1131421 0.2361421 0.139 0.1066537 0.2404776 0.139 0.099 0.242 0.139 -0.099 0.242 0.139 -0.1066537 0.2404776 0.139 -0.1131421 0.2361421 0.139 -0.1174776 0.2296537 0.139 -0.119 0.222 0.139 -0.119 -0.222 0.139 -0.1174776 -0.2296537 0.139 -0.1131421 -0.2361421 0.139 -0.1066537 -0.2404776 0.139 -0.099 -0.242 0.139 0.099 -0.242 0.139 0.1066537 -0.2404776 0.139 0.1131421 -0.2361421 0.139 0.1174776 -0.2296537 0.139 0.119 -0.222 0.139" />
+    <mesh name="ra_nose" vertex="0.266 0.076 0.079 0.2650104 0.08097488 0.079 0.2621924 0.08519239 0.079 0.2579749 0.08801043 0.079 0.253 0.089 0.079 -0.253 0.089 0.079 -0.2579749 0.08801043 0.079 -0.2621924 0.08519239 0.079 -0.2650104 0.08097488 0.079 -0.266 0.076 0.079 -0.266 -0.076 0.079 -0.2650104 -0.08097488 0.079 -0.2621924 -0.08519239 0.079 -0.2579749 -0.08801043 0.079 -0.253 -0.089 0.079 0.253 -0.089 0.079 0.2579749 -0.08801043 0.079 0.2621924 -0.08519239 0.079 0.2650104 -0.08097488 0.079 0.266 -0.076 0.079 0.274 0.075 0.091 0.2727821 0.08112293 0.091 0.2693137 0.08631371 0.091 0.2641229 0.08978207 0.091 0.258 0.091 0.091 -0.258 0.091 0.091 -0.2641229 0.08978207 0.091 -0.2693137 0.08631371 0.091 -0.2727821 0.08112293 0.091 -0.274 0.075 0.091 -0.274 -0.075 0.091 -0.2727821 -0.08112293 0.091 -0.2693137 -0.08631371 0.091 -0.2641229 -0.08978207 0.091 -0.258 -0.091 0.091 0.258 -0.091 0.091 0.2641229 -0.08978207 0.091 0.2693137 -0.08631371 0.091 0.2727821 -0.08112293 0.091 0.274 -0.075 0.091 0.274 0.075 0.136 0.2727821 0.08112293 0.136 0.2693137 0.08631371 0.136 0.2641229 0.08978207 0.136 0.258 0.091 0.136 -0.258 0.091 0.136 -0.2641229 0.08978207 0.136 -0.2693137 0.08631371 0.136 -0.2727821 0.08112293 0.136 -0.274 0.075 0.136 -0.274 -0.075 0.136 -0.2727821 -0.08112293 0.136 -0.2693137 -0.08631371 0.136 -0.2641229 -0.08978207 0.136 -0.258 -0.091 0.136 0.258 -0.091 0.136 0.2641229 -0.08978207 0.136 0.2693137 -0.08631371 0.136 0.2727821 -0.08112293 0.136 0.274 -0.075 0.136" />
+    <mesh name="ra_skirt" vertex="0.266 0.177 0.123 0.2614328 0.199961 0.123 0.2484264 0.2194264 0.123 0.228961 0.2324328 0.123 0.206 0.237 0.123 -0.206 0.237 0.123 -0.228961 0.2324328 0.123 -0.2484264 0.2194264 0.123 -0.2614328 0.199961 0.123 -0.266 0.177 0.123 -0.266 -0.177 0.123 -0.2614328 -0.199961 0.123 -0.2484264 -0.2194264 0.123 -0.228961 -0.2324328 0.123 -0.206 -0.237 0.123 0.206 -0.237 0.123 0.228961 -0.2324328 0.123 0.2484264 -0.2194264 0.123 0.2614328 -0.199961 0.123 0.266 -0.177 0.123 0.274 0.184 0.129 0.2692805 0.2077264 0.129 0.2558406 0.2278406 0.129 0.2357264 0.2412805 0.129 0.212 0.246 0.129 -0.212 0.246 0.129 -0.2357264 0.2412805 0.129 -0.2558406 0.2278406 0.129 -0.2692805 0.2077264 0.129 -0.274 0.184 0.129 -0.274 -0.184 0.129 -0.2692805 -0.2077264 0.129 -0.2558406 -0.2278406 0.129 -0.2357264 -0.2412805 0.129 -0.212 -0.246 0.129 0.212 -0.246 0.129 0.2357264 -0.2412805 0.129 0.2558406 -0.2278406 0.129 0.2692805 -0.2077264 0.129 0.274 -0.184 0.129 0.274 0.184 0.139 0.2692805 0.2077264 0.139 0.2558406 0.2278406 0.139 0.2357264 0.2412805 0.139 0.212 0.246 0.139 -0.212 0.246 0.139 -0.2357264 0.2412805 0.139 -0.2558406 0.2278406 0.139 -0.2692805 0.2077264 0.139 -0.274 0.184 0.139 -0.274 -0.184 0.139 -0.2692805 -0.2077264 0.139 -0.2558406 -0.2278406 0.139 -0.2357264 -0.2412805 0.139 -0.212 -0.246 0.139 0.212 -0.246 0.139 0.2357264 -0.2412805 0.139 0.2558406 -0.2278406 0.139 0.2692805 -0.2077264 0.139 0.274 -0.184 0.139" />
+    <mesh name="ra_rub_rail" vertex="0.274 0.184 0.135 0.2692805 0.2077264 0.135 0.2558406 0.2278406 0.135 0.2357264 0.2412805 0.135 0.212 0.246 0.135 -0.212 0.246 0.135 -0.2357264 0.2412805 0.135 -0.2558406 0.2278406 0.135 -0.2692805 0.2077264 0.135 -0.274 0.184 0.135 -0.274 -0.184 0.135 -0.2692805 -0.2077264 0.135 -0.2558406 -0.2278406 0.135 -0.2357264 -0.2412805 0.135 -0.212 -0.246 0.135 0.212 -0.246 0.135 0.2357264 -0.2412805 0.135 0.2558406 -0.2278406 0.135 0.2692805 -0.2077264 0.135 0.274 -0.184 0.135 0.277 0.184 0.138 0.2720522 0.2088744 0.138 0.2579619 0.2299619 0.138 0.2368744 0.2440522 0.138 0.212 0.249 0.138 -0.212 0.249 0.138 -0.2368744 0.2440522 0.138 -0.2579619 0.2299619 0.138 -0.2720522 0.2088744 0.138 -0.277 0.184 0.138 -0.277 -0.184 0.138 -0.2720522 -0.2088744 0.138 -0.2579619 -0.2299619 0.138 -0.2368744 -0.2440522 0.138 -0.212 -0.249 0.138 0.212 -0.249 0.138 0.2368744 -0.2440522 0.138 0.2579619 -0.2299619 0.138 0.2720522 -0.2088744 0.138 0.277 -0.184 0.138 0.277 0.184 0.146 0.2720522 0.2088744 0.146 0.2579619 0.2299619 0.146 0.2368744 0.2440522 0.146 0.212 0.249 0.146 -0.212 0.249 0.146 -0.2368744 0.2440522 0.146 -0.2579619 0.2299619 0.146 -0.2720522 0.2088744 0.146 -0.277 0.184 0.146 -0.277 -0.184 0.146 -0.2720522 -0.2088744 0.146 -0.2579619 -0.2299619 0.146 -0.2368744 -0.2440522 0.146 -0.212 -0.249 0.146 0.212 -0.249 0.146 0.2368744 -0.2440522 0.146 0.2579619 -0.2299619 0.146 0.2720522 -0.2088744 0.146 0.277 -0.184 0.146 0.274 0.184 0.149 0.2692805 0.2077264 0.149 0.2558406 0.2278406 0.149 0.2357264 0.2412805 0.149 0.212 0.246 0.149 -0.212 0.246 0.149 -0.2357264 0.2412805 0.149 -0.2558406 0.2278406 0.149 -0.2692805 0.2077264 0.149 -0.274 0.184 0.149 -0.274 -0.184 0.149 -0.2692805 -0.2077264 0.149 -0.2558406 -0.2278406 0.149 -0.2357264 -0.2412805 0.149 -0.212 -0.246 0.149 0.212 -0.246 0.149 0.2357264 -0.2412805 0.149 0.2558406 -0.2278406 0.149 0.2692805 -0.2077264 0.149 0.274 -0.184 0.149" />
+    <mesh name="ra_fairing" vertex="0.274 0.184 0.148 0.2692805 0.2077264 0.148 0.2558406 0.2278406 0.148 0.2357264 0.2412805 0.148 0.212 0.246 0.148 -0.212 0.246 0.148 -0.2357264 0.2412805 0.148 -0.2558406 0.2278406 0.148 -0.2692805 0.2077264 0.148 -0.274 0.184 0.148 -0.274 -0.184 0.148 -0.2692805 -0.2077264 0.148 -0.2558406 -0.2278406 0.148 -0.2357264 -0.2412805 0.148 -0.212 -0.246 0.148 0.212 -0.246 0.148 0.2357264 -0.2412805 0.148 0.2558406 -0.2278406 0.148 0.2692805 -0.2077264 0.148 0.274 -0.184 0.148 0.274 0.184 0.181 0.2692805 0.2077264 0.181 0.2558406 0.2278406 0.181 0.2357264 0.2412805 0.181 0.212 0.246 0.181 -0.212 0.246 0.181 -0.2357264 0.2412805 0.181 -0.2558406 0.2278406 0.181 -0.2692805 0.2077264 0.181 -0.274 0.184 0.181 -0.274 -0.184 0.181 -0.2692805 -0.2077264 0.181 -0.2558406 -0.2278406 0.181 -0.2357264 -0.2412805 0.181 -0.212 -0.246 0.181 0.212 -0.246 0.181 0.2357264 -0.2412805 0.181 0.2558406 -0.2278406 0.181 0.2692805 -0.2077264 0.181 0.274 -0.184 0.181 0.266 0.18 0.212 0.261585 0.2021956 0.212 0.2490122 0.2210122 0.212 0.2301956 0.233585 0.212 0.208 0.238 0.212 -0.208 0.238 0.212 -0.2301956 0.233585 0.212 -0.2490122 0.2210122 0.212 -0.261585 0.2021956 0.212 -0.266 0.18 0.212 -0.266 -0.18 0.212 -0.261585 -0.2021956 0.212 -0.2490122 -0.2210122 0.212 -0.2301956 -0.233585 0.212 -0.208 -0.238 0.212 0.208 -0.238 0.212 0.2301956 -0.233585 0.212 0.2490122 -0.2210122 0.212 0.261585 -0.2021956 0.212 0.266 -0.18 0.212 0.258 0.176 0.232 0.2538895 0.1966649 0.232 0.2421838 0.2141838 0.232 0.2246649 0.2258895 0.232 0.204 0.23 0.232 -0.204 0.23 0.232 -0.2246649 0.2258895 0.232 -0.2421838 0.2141838 0.232 -0.2538895 0.1966649 0.232 -0.258 0.176 0.232 -0.258 -0.176 0.232 -0.2538895 -0.1966649 0.232 -0.2421838 -0.2141838 0.232 -0.2246649 -0.2258895 0.232 -0.204 -0.23 0.232 0.204 -0.23 0.232 0.2246649 -0.2258895 0.232 0.2421838 -0.2141838 0.232 0.2538895 -0.1966649 0.232 0.258 -0.176 0.232" />
+    <mesh name="ra_joint" vertex="0.258 0.176 0.232 0.2538895 0.1966649 0.232 0.2421838 0.2141838 0.232 0.2246649 0.2258895 0.232 0.204 0.23 0.232 -0.204 0.23 0.232 -0.2246649 0.2258895 0.232 -0.2421838 0.2141838 0.232 -0.2538895 0.1966649 0.232 -0.258 0.176 0.232 -0.258 -0.176 0.232 -0.2538895 -0.1966649 0.232 -0.2421838 -0.2141838 0.232 -0.2246649 -0.2258895 0.232 -0.204 -0.23 0.232 0.204 -0.23 0.232 0.2246649 -0.2258895 0.232 0.2421838 -0.2141838 0.232 0.2538895 -0.1966649 0.232 0.258 -0.176 0.232 0.257 0.175 0.235 0.2528895 0.1956649 0.235 0.2411838 0.2131838 0.235 0.2236649 0.2248895 0.235 0.203 0.229 0.235 -0.203 0.229 0.235 -0.2236649 0.2248895 0.235 -0.2411838 0.2131838 0.235 -0.2528895 0.1956649 0.235 -0.257 0.175 0.235 -0.257 -0.175 0.235 -0.2528895 -0.1956649 0.235 -0.2411838 -0.2131838 0.235 -0.2236649 -0.2248895 0.235 -0.203 -0.229 0.235 0.203 -0.229 0.235 0.2236649 -0.2248895 0.235 0.2411838 -0.2131838 0.235 0.2528895 -0.1956649 0.235 0.257 -0.175 0.235" />
+    <mesh name="ra_deck" vertex="0.257 0.175 0.235 0.2528895 0.1956649 0.235 0.2411838 0.2131838 0.235 0.2236649 0.2248895 0.235 0.203 0.229 0.235 -0.203 0.229 0.235 -0.2236649 0.2248895 0.235 -0.2411838 0.2131838 0.235 -0.2528895 0.1956649 0.235 -0.257 0.175 0.235 -0.257 -0.175 0.235 -0.2528895 -0.1956649 0.235 -0.2411838 -0.2131838 0.235 -0.2236649 -0.2248895 0.235 -0.203 -0.229 0.235 0.203 -0.229 0.235 0.2236649 -0.2248895 0.235 0.2411838 -0.2131838 0.235 0.2528895 -0.1956649 0.235 0.257 -0.175 0.235 0.253 0.173 0.24 0.2490417 0.1928995 0.24 0.2377696 0.2097696 0.24 0.2208995 0.2210417 0.24 0.201 0.225 0.24 -0.201 0.225 0.24 -0.2208995 0.2210417 0.24 -0.2377696 0.2097696 0.24 -0.2490417 0.1928995 0.24 -0.253 0.173 0.24 -0.253 -0.173 0.24 -0.2490417 -0.1928995 0.24 -0.2377696 -0.2097696 0.24 -0.2208995 -0.2210417 0.24 -0.201 -0.225 0.24 0.201 -0.225 0.24 0.2208995 -0.2210417 0.24 0.2377696 -0.2097696 0.24 0.2490417 -0.1928995 0.24 0.253 -0.173 0.24" />
+    <mesh name="ra_cowl_2" vertex="0.048 0.021 0.24 0.04617311 0.0301844 0.24 0.04097056 0.03797056 0.24 0.0331844 0.04317311 0.24 0.024 0.045 0.24 -0.024 0.045 0.24 -0.0331844 0.04317311 0.24 -0.04097056 0.03797056 0.24 -0.04617311 0.0301844 0.24 -0.048 0.021 0.24 -0.048 -0.021 0.24 -0.04617311 -0.0301844 0.24 -0.04097056 -0.03797056 0.24 -0.0331844 -0.04317311 0.24 -0.024 -0.045 0.24 0.024 -0.045 0.24 0.0331844 -0.04317311 0.24 0.04097056 -0.03797056 0.24 0.04617311 -0.0301844 0.24 0.048 -0.021 0.24 0.039 0.017 0.258 0.03755371 0.02427099 0.258 0.03343503 0.03043503 0.258 0.02727099 0.03455371 0.258 0.02 0.036 0.258 -0.02 0.036 0.258 -0.02727099 0.03455371 0.258 -0.03343503 0.03043503 0.258 -0.03755371 0.02427099 0.258 -0.039 0.017 0.258 -0.039 -0.017 0.258 -0.03755371 -0.02427099 0.258 -0.03343503 -0.03043503 0.258 -0.02727099 -0.03455371 0.258 -0.02 -0.036 0.258 0.02 -0.036 0.258 0.02727099 -0.03455371 0.258 0.03343503 -0.03043503 0.258 0.03755371 -0.02427099 0.258 0.039 -0.017 0.258" />
+    <mesh name="ra_cowl_0" vertex="0.048 0.021 0.24 0.04617311 0.0301844 0.24 0.04097056 0.03797056 0.24 0.0331844 0.04317311 0.24 0.024 0.045 0.24 -0.024 0.045 0.24 -0.0331844 0.04317311 0.24 -0.04097056 0.03797056 0.24 -0.04617311 0.0301844 0.24 -0.048 0.021 0.24 -0.048 -0.021 0.24 -0.04617311 -0.0301844 0.24 -0.04097056 -0.03797056 0.24 -0.0331844 -0.04317311 0.24 -0.024 -0.045 0.24 0.024 -0.045 0.24 0.0331844 -0.04317311 0.24 0.04097056 -0.03797056 0.24 0.04617311 -0.0301844 0.24 0.048 -0.021 0.24 0.039 0.017 0.258 0.03755371 0.02427099 0.258 0.03343503 0.03043503 0.258 0.02727099 0.03455371 0.258 0.02 0.036 0.258 -0.02 0.036 0.258 -0.02727099 0.03455371 0.258 -0.03343503 0.03043503 0.258 -0.03755371 0.02427099 0.258 -0.039 0.017 0.258 -0.039 -0.017 0.258 -0.03755371 -0.02427099 0.258 -0.03343503 -0.03043503 0.258 -0.02727099 -0.03455371 0.258 -0.02 -0.036 0.258 0.02 -0.036 0.258 0.02727099 -0.03455371 0.258 0.03343503 -0.03043503 0.258 0.03755371 -0.02427099 0.258 0.039 -0.017 0.258" />
+    <material name="lift_metal" rgba=".68 .71 .75 1" specular=".52" shininess=".45" />
+    <material name="lift_edge" rgba=".87 .89 .91 1" specular=".62" shininess=".45" />
+    <material name="lift_steel" rgba=".33 .37 .42 1" specular=".52" shininess=".45" />
+    <material name="lift_seal" rgba=".095 .106 .126 1" specular=".14" shininess=".45" />
+    <material name="lift_optic" rgba=".085 .22 .34 1" specular=".94" shininess=".45" />
+    <mesh name="link0_alloy_mirror" file="openarm/link0_alloy.obj" scale="1 -1 1" />
+    <mesh name="link0_black_mirror" file="openarm/link0_black.obj" scale="1 -1 1" />
+    <mesh name="link0_ivory_mirror" file="openarm/link0_ivory.obj" scale="1 -1 1" />
+    <mesh name="link1_alloy_mirror" file="openarm/link1_alloy.obj" scale="1 -1 1" />
+    <mesh name="link1_black_mirror" file="openarm/link1_black.obj" scale="1 -1 1" />
+    <mesh name="link1_ivory_mirror" file="openarm/link1_ivory.obj" scale="1 -1 1" />
+    <mesh name="link2_alloy_mirror" file="openarm/link2_alloy.obj" scale="1 -1 1" />
+    <mesh name="link2_black_mirror" file="openarm/link2_black.obj" scale="1 -1 1" />
+    <mesh name="link2_ivory_mirror" file="openarm/link2_ivory.obj" scale="1 -1 1" />
+    <mesh name="link3_alloy" file="openarm/link3_alloy.obj" scale="1 1 1" />
+    <mesh name="link3_black" file="openarm/link3_black.obj" scale="1 1 1" />
+    <mesh name="link3_ivory" file="openarm/link3_ivory.obj" scale="1 1 1" />
+    <mesh name="link3_steel" file="openarm/link3_steel.obj" scale="1 1 1" />
+    <mesh name="link4_alloy" file="openarm/link4_alloy.obj" scale="1 1 1" />
+    <mesh name="link4_black" file="openarm/link4_black.obj" scale="1 1 1" />
+    <mesh name="link4_ivory" file="openarm/link4_ivory.obj" scale="1 1 1" />
+    <mesh name="link5_alloy_mirror" file="openarm/link5_alloy.obj" scale="1 -1 1" />
+    <mesh name="link5_black_mirror" file="openarm/link5_black.obj" scale="1 -1 1" />
+    <mesh name="link5_ivory_mirror" file="openarm/link5_ivory.obj" scale="1 -1 1" />
+    <mesh name="link6_alloy_mirror" file="openarm/link6_alloy.obj" scale="1 -1 1" />
+    <mesh name="link6_black_mirror" file="openarm/link6_black.obj" scale="1 -1 1" />
+    <mesh name="link6_ivory_mirror" file="openarm/link6_ivory.obj" scale="1 -1 1" />
+    <mesh name="link7_alloy_mirror" file="openarm/link7_alloy.obj" scale="1 -1 1" />
+    <mesh name="link7_black_mirror" file="openarm/link7_black.obj" scale="1 -1 1" />
+    <mesh name="link7_ivory_mirror" file="openarm/link7_ivory.obj" scale="1 -1 1" />
+    <mesh name="hand_alloy" file="openarm/hand_alloy.obj" scale="1 1 1" />
+    <mesh name="hand_steel" file="openarm/hand_steel.obj" scale="1 1 1" />
+    <mesh name="finger_alloy" file="openarm/finger_alloy.obj" scale="1 1 1" />
+    <mesh name="finger_black" file="openarm/finger_black.obj" scale="1 1 1" />
+    <mesh name="finger_ivory" file="openarm/finger_ivory.obj" scale="1 1 1" />
+    <mesh name="finger_steel" file="openarm/finger_steel.obj" scale="1 1 1" />
+    <mesh name="link0_alloy" file="openarm/link0_alloy.obj" scale="1 1 1" />
+    <mesh name="link0_black" file="openarm/link0_black.obj" scale="1 1 1" />
+    <mesh name="link0_ivory" file="openarm/link0_ivory.obj" scale="1 1 1" />
+    <mesh name="link1_alloy" file="openarm/link1_alloy.obj" scale="1 1 1" />
+    <mesh name="link1_black" file="openarm/link1_black.obj" scale="1 1 1" />
+    <mesh name="link1_ivory" file="openarm/link1_ivory.obj" scale="1 1 1" />
+    <mesh name="link2_alloy" file="openarm/link2_alloy.obj" scale="1 1 1" />
+    <mesh name="link2_black" file="openarm/link2_black.obj" scale="1 1 1" />
+    <mesh name="link2_ivory" file="openarm/link2_ivory.obj" scale="1 1 1" />
+    <mesh name="link5_alloy" file="openarm/link5_alloy.obj" scale="1 1 1" />
+    <mesh name="link5_black" file="openarm/link5_black.obj" scale="1 1 1" />
+    <mesh name="link5_ivory" file="openarm/link5_ivory.obj" scale="1 1 1" />
+    <mesh name="link6_alloy" file="openarm/link6_alloy.obj" scale="1 1 1" />
+    <mesh name="link6_black" file="openarm/link6_black.obj" scale="1 1 1" />
+    <mesh name="link6_ivory" file="openarm/link6_ivory.obj" scale="1 1 1" />
+    <mesh name="link7_alloy" file="openarm/link7_alloy.obj" scale="1 1 1" />
+    <mesh name="link7_black" file="openarm/link7_black.obj" scale="1 1 1" />
+    <mesh name="link7_ivory" file="openarm/link7_ivory.obj" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="2 -2 4" dir="-.3 .25 -1" directional="true" />
+    <geom name="floor" type="plane" size="2 2 .03" material="floor" contype="1" conaffinity="2" />
+    <body name="base_link" pos="0 0 .002">
+      <freejoint name="free_base" />
+      <geom type="box" material="ra_lid" pos="0 0 0.176" mass="16" name="lower_chassis" size="0.251 0.223 0.046" />
+      <geom type="box" material="ra_belt" pos="0 0 0.093" mass="3" size="0.236 0.081 0.043" />
+      <geom type="mesh" material="ra_belt" pos="0 0 0" mass="0" mesh="ra_keel" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_rim" pos="0 0 0" mass="0" mesh="ra_sills" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_shell" pos="0 0 0" mass="0" mesh="ra_nose" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_shell" pos="0 0 0" mass="0" mesh="ra_skirt" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_belt" pos="0 0 0" mass="0" mesh="ra_rub_rail" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_shell" pos="0 0 0" mass="0" mesh="ra_fairing" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_seal" pos="0 0 0" mass="0" mesh="ra_joint" contype="0" conaffinity="0" />
+      <geom type="mesh" material="ra_lid" pos="0 0 0" mass="0" mesh="ra_deck" contype="0" conaffinity="0" />
+      <geom type="box" material="ra_rim" pos="0 0.246 0.121" mass="0" contype="0" conaffinity="0" size="0.11 0.001 0.035" />
+      <geom type="box" material="ra_shell" pos="0 0.248 0.121" mass="0" contype="0" conaffinity="0" size="0.108 0.001 0.033" />
+      <geom type="box" material="ra_belt" pos="0 0.249 0.117" mass="0" contype="0" conaffinity="0" size="0.04 0.0009 0.014" />
+      <geom type="box" material="ra_rim" pos="0 0.25 0.12" mass="0" contype="0" conaffinity="0" size="0.037 0.0007 0.007" />
+      <geom type="cylinder" material="ra_belt" pos="-0.098 0.249 0.098" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="cylinder" material="ra_belt" pos="-0.098 0.249 0.145" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="box" material="ra_belt" pos="-0.07 0.238 0.203" mass="0" euler="-0.26 0 0" contype="0" conaffinity="0" size="0.052 0.0025 0.011" />
+      <geom type="box" material="ra_rim" pos="-0.07 0.241 0.201" mass="0" euler="-0.26 0 0" contype="0" conaffinity="0" size="0.048 0.001 0.007" />
+      <geom type="box" material="ra_belt" pos="0.262 -0.221 0.159" mass="0" euler="0 0 -0.63" contype="0" conaffinity="0" size="0.003 0.031 0.009" />
+      <geom type="box" material="ra_warm" pos="0.265 -0.223 0.16" mass="0" euler="0 0 -0.63" contype="0" conaffinity="0" size="0.002 0.024 0.004" />
+      <geom type="cylinder" material="ra_belt" pos="0.098 0.249 0.098" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="cylinder" material="ra_belt" pos="0.098 0.249 0.145" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="box" material="ra_belt" pos="0.07 0.238 0.203" mass="0" euler="-0.26 0 0" contype="0" conaffinity="0" size="0.052 0.0025 0.011" />
+      <geom type="box" material="ra_rim" pos="0.07 0.241 0.201" mass="0" euler="-0.26 0 0" contype="0" conaffinity="0" size="0.048 0.001 0.007" />
+      <geom type="box" material="ra_belt" pos="0.262 0.221 0.159" mass="0" euler="0 0 0.63" contype="0" conaffinity="0" size="0.003 0.031 0.009" />
+      <geom type="box" material="ra_warm" pos="0.265 0.223 0.16" mass="0" euler="0 0 0.63" contype="0" conaffinity="0" size="0.002 0.024 0.004" />
+      <geom type="cylinder" material="ra_rim" pos="-0.11 0.212 0.24" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0037 0.0008" />
+      <geom type="cylinder" material="ra_seal" pos="-0.11 0.212 0.241" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0018 0.00045" />
+      <geom type="cylinder" material="ra_rim" pos="0 0.212 0.24" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0037 0.0008" />
+      <geom type="cylinder" material="ra_seal" pos="0 0.212 0.241" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0018 0.00045" />
+      <geom type="cylinder" material="ra_rim" pos="0.11 0.212 0.24" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0037 0.0008" />
+      <geom type="cylinder" material="ra_seal" pos="0.11 0.212 0.241" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0018 0.00045" />
+      <geom type="cylinder" material="ra_rim" pos="0.2 -0.175 0.242" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.047 0.003" />
+      <geom type="cylinder" material="ra_seal" pos="0.2 -0.175 0.247" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.039 0.003" />
+      <geom type="cylinder" material="ra_shell" pos="0.2 -0.175 0.252" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.035 0.005" />
+      <geom type="cylinder" material="ra_glass" pos="0.2 -0.175 0.265" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.034 0.008" />
+      <geom type="cylinder" material="ra_silver" pos="0.2 -0.175 0.275" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.033 0.003" />
+      <geom type="cylinder" material="ra_rim" pos="0.2 -0.175 0.278" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.03 0.0006" />
+      <geom type="cylinder" material="ra_opt" pos="0.224 -0.199 0.266" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.002 0.002" />
+      <geom type="mesh" material="ra_rim" pos="0.2 0.175 0" mass="0" mesh="ra_cowl_2" contype="0" conaffinity="0" />
+      <geom type="box" material="ra_lid" pos="0.2 0.175 0.259" mass="0" contype="0" conaffinity="0" size="0.027 0.021 0.001" />
+      <geom type="box" material="ra_seal" pos="0.182 0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="0.191 0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="0.2 0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="0.209 0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="0.218 0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_rim" pos="0 -0.246 0.121" mass="0" contype="0" conaffinity="0" size="0.11 0.001 0.035" />
+      <geom type="box" material="ra_shell" pos="0 -0.248 0.121" mass="0" contype="0" conaffinity="0" size="0.108 0.001 0.033" />
+      <geom type="box" material="ra_belt" pos="0 -0.249 0.117" mass="0" contype="0" conaffinity="0" size="0.04 0.0009 0.014" />
+      <geom type="box" material="ra_rim" pos="0 -0.25 0.12" mass="0" contype="0" conaffinity="0" size="0.037 0.0007 0.007" />
+      <geom type="cylinder" material="ra_belt" pos="-0.098 -0.249 0.098" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="cylinder" material="ra_belt" pos="-0.098 -0.249 0.145" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="box" material="ra_belt" pos="-0.07 -0.238 0.203" mass="0" euler="0.26 0 0" contype="0" conaffinity="0" size="0.052 0.0025 0.011" />
+      <geom type="box" material="ra_rim" pos="-0.07 -0.241 0.201" mass="0" euler="0.26 0 0" contype="0" conaffinity="0" size="0.048 0.001 0.007" />
+      <geom type="box" material="ra_belt" pos="-0.262 -0.221 0.159" mass="0" euler="0 0 0.63" contype="0" conaffinity="0" size="0.003 0.031 0.009" />
+      <geom type="box" material="ra_red" pos="-0.265 -0.223 0.16" mass="0" euler="0 0 0.63" contype="0" conaffinity="0" size="0.002 0.024 0.004" />
+      <geom type="cylinder" material="ra_belt" pos="0.098 -0.249 0.098" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="cylinder" material="ra_belt" pos="0.098 -0.249 0.145" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0025 0.0007" />
+      <geom type="box" material="ra_belt" pos="0.07 -0.238 0.203" mass="0" euler="0.26 0 0" contype="0" conaffinity="0" size="0.052 0.0025 0.011" />
+      <geom type="box" material="ra_rim" pos="0.07 -0.241 0.201" mass="0" euler="0.26 0 0" contype="0" conaffinity="0" size="0.048 0.001 0.007" />
+      <geom type="box" material="ra_belt" pos="-0.262 0.221 0.159" mass="0" euler="0 0 -0.63" contype="0" conaffinity="0" size="0.003 0.031 0.009" />
+      <geom type="box" material="ra_red" pos="-0.265 0.223 0.16" mass="0" euler="0 0 -0.63" contype="0" conaffinity="0" size="0.002 0.024 0.004" />
+      <geom type="cylinder" material="ra_rim" pos="-0.11 -0.212 0.24" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0037 0.0008" />
+      <geom type="cylinder" material="ra_seal" pos="-0.11 -0.212 0.241" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0018 0.00045" />
+      <geom type="cylinder" material="ra_rim" pos="0 -0.212 0.24" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0037 0.0008" />
+      <geom type="cylinder" material="ra_seal" pos="0 -0.212 0.241" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0018 0.00045" />
+      <geom type="cylinder" material="ra_rim" pos="0.11 -0.212 0.24" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0037 0.0008" />
+      <geom type="cylinder" material="ra_seal" pos="0.11 -0.212 0.241" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.0018 0.00045" />
+      <geom type="mesh" material="ra_rim" pos="-0.2 -0.175 0" mass="0" mesh="ra_cowl_0" contype="0" conaffinity="0" />
+      <geom type="box" material="ra_lid" pos="-0.2 -0.175 0.259" mass="0" contype="0" conaffinity="0" size="0.027 0.021 0.001" />
+      <geom type="box" material="ra_seal" pos="-0.218 -0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="-0.209 -0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="-0.2 -0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="-0.191 -0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="box" material="ra_seal" pos="-0.182 -0.175 0.26" mass="0" contype="0" conaffinity="0" size="0.002 0.016 0.0007" />
+      <geom type="cylinder" material="ra_rim" pos="-0.2 0.175 0.242" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.047 0.003" />
+      <geom type="cylinder" material="ra_seal" pos="-0.2 0.175 0.247" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.039 0.003" />
+      <geom type="cylinder" material="ra_shell" pos="-0.2 0.175 0.252" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.035 0.005" />
+      <geom type="cylinder" material="ra_glass" pos="-0.2 0.175 0.265" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.034 0.008" />
+      <geom type="cylinder" material="ra_silver" pos="-0.2 0.175 0.275" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.033 0.003" />
+      <geom type="cylinder" material="ra_rim" pos="-0.2 0.175 0.278" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.03 0.0006" />
+      <geom type="cylinder" material="ra_opt" pos="-0.224 0.199 0.266" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.002 0.002" />
+      <geom type="box" material="ra_rim" pos="0.274 0 0.169" mass="0" contype="0" conaffinity="0" size="0.0014 0.046 0.017" />
+      <geom type="box" material="ra_seal" pos="0.275 0 0.169" mass="0" contype="0" conaffinity="0" size="0.0016 0.041 0.013" />
+      <geom type="cylinder" material="ra_seal" pos="0.275 -0.038 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.013 0.0017" />
+      <geom type="cylinder" material="ra_seal" pos="0.275 0.038 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.013 0.0017" />
+      <geom type="cylinder" material="ra_rim" pos="0.277 -0.029 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.008 0.001" />
+      <geom type="cylinder" material="ra_glass" pos="0.278 -0.029 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="cylinder" material="ra_opt" pos="0.279 -0.028 0.171" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.00238 0.0006" />
+      <geom type="cylinder" material="ra_rim" pos="0.277 -0.01 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" material="ra_glass" pos="0.278 -0.01 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.004 0.001" />
+      <geom type="cylinder" material="ra_opt" pos="0.279 -0.009 0.171" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.00136 0.0006" />
+      <geom type="cylinder" material="ra_rim" pos="0.277 0.008 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.006 0.001" />
+      <geom type="cylinder" material="ra_glass" pos="0.278 0.008 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" material="ra_opt" pos="0.279 0.009 0.171" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.0017 0.0006" />
+      <geom type="cylinder" material="ra_rim" pos="0.277 0.028 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.008 0.001" />
+      <geom type="cylinder" material="ra_glass" pos="0.278 0.028 0.169" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="cylinder" material="ra_opt" pos="0.279 0.029 0.171" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.00238 0.0006" />
+      <geom type="box" material="ra_belt" pos="-0.274 0 0.141" mass="0" contype="0" conaffinity="0" size="0.0033 0.097 0.045" />
+      <geom type="box" material="ra_seal" pos="-0.277 0 0.14" mass="0" contype="0" conaffinity="0" size="0.001 0.091 0.038" />
+      <geom type="cylinder" material="ra_rim" pos="-0.277 -0.068 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.011 0.002" />
+      <geom type="cylinder" material="ra_rim" pos="-0.279 -0.068 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="box" material="ra_belt" pos="-0.278 -0.068 0.123" mass="0" contype="0" conaffinity="0" size="0.001 0.013 0.007" />
+      <geom type="cylinder" material="ra_rim" pos="-0.277 -0.034 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.011 0.002" />
+      <geom type="cylinder" material="ra_rim" pos="-0.279 -0.034 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="box" material="ra_belt" pos="-0.278 -0.034 0.123" mass="0" contype="0" conaffinity="0" size="0.001 0.013 0.007" />
+      <geom type="cylinder" material="ra_rim" pos="-0.277 0 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.011 0.002" />
+      <geom type="cylinder" material="ra_red" pos="-0.279 0 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="box" material="ra_belt" pos="-0.278 0 0.123" mass="0" contype="0" conaffinity="0" size="0.001 0.013 0.007" />
+      <geom type="cylinder" material="ra_rim" pos="-0.277 0.034 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.011 0.002" />
+      <geom type="cylinder" material="ra_warm" pos="-0.279 0.034 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="box" material="ra_belt" pos="-0.278 0.034 0.123" mass="0" contype="0" conaffinity="0" size="0.001 0.013 0.007" />
+      <geom type="cylinder" material="ra_rim" pos="-0.277 0.068 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.011 0.002" />
+      <geom type="cylinder" material="ra_glass" pos="-0.279 0.068 0.153" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.001" />
+      <geom type="box" material="ra_belt" pos="-0.278 0.068 0.123" mass="0" contype="0" conaffinity="0" size="0.001 0.013 0.007" />
+      <body name="fl_fork" pos="0.194 0.169 0.1355">
+        <joint name="fl_steering_joint" axis="0 0 1" range="-3.141593 3.141593" />
+        <geom type="cylinder" material="ra_lid" pos="0 0 -0.004" mass="0.48" euler="0 0 0" size="0.045 0.008" />
+        <geom type="box" material="ra_rim" pos="0 -0.034 -0.045" mass="0" contype="0" conaffinity="0" size="0.018 0.006 0.041" />
+        <geom type="cylinder" material="ra_belt" pos="0 -0.049 -0.075" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.023 0.017" />
+        <body name="fl_wheel" pos="0 0 -0.075">
+          <joint name="fl_wheel_joint" axis="0 1 0" />
+          <geom type="cylinder" material="ra_seal" pos="0 0 0" mass="0.74" euler="1.570796 0 0" size="0.0605 0.0225" />
+          <geom type="box" material="ra_tread" pos="0 0 0.0598" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 0.055248" mass="0" euler="0 0.3926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 0.04228499" mass="0" euler="0 0.7853982 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 0.02288447" mass="0" euler="0 1.178097 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.0598 0 3.661694e-18" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 -0.02288447" mass="0" euler="0 1.963495 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 -0.04228499" mass="0" euler="0 2.356194 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 -0.055248" mass="0" euler="0 2.748894 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="7.323388e-18 0 -0.0598" mass="0" euler="0 3.141593 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 -0.055248" mass="0" euler="0 3.534292 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 -0.04228499" mass="0" euler="0 3.926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 -0.02288447" mass="0" euler="0 4.31969 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.0598 0 -1.098508e-17" mass="0" euler="0 4.712389 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 0.02288447" mass="0" euler="0 5.105088 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 0.04228499" mass="0" euler="0 5.497787 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 0.055248" mass="0" euler="0 5.890486 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="cylinder" material="ra_tread" pos="0 -0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 -0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 -0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 -0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 -0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 -0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_tread" pos="0 0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 0.029 0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="3.061617e-18 0.029 -0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+        </body>
+      </body>
+      <body name="fr_fork" pos="0.194 -0.169 0.1355">
+        <joint name="fr_steering_joint" axis="0 0 1" range="-3.141593 3.141593" />
+        <geom type="cylinder" material="ra_lid" pos="0 0 -0.004" mass="0.48" euler="0 0 0" size="0.045 0.008" />
+        <geom type="box" material="ra_rim" pos="0 0.034 -0.045" mass="0" contype="0" conaffinity="0" size="0.018 0.006 0.041" />
+        <geom type="cylinder" material="ra_belt" pos="0 0.049 -0.075" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.023 0.017" />
+        <body name="fr_wheel" pos="0 0 -0.075">
+          <joint name="fr_wheel_joint" axis="0 1 0" />
+          <geom type="cylinder" material="ra_seal" pos="0 0 0" mass="0.74" euler="1.570796 0 0" size="0.0605 0.0225" />
+          <geom type="box" material="ra_tread" pos="0 0 0.0598" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 0.055248" mass="0" euler="0 0.3926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 0.04228499" mass="0" euler="0 0.7853982 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 0.02288447" mass="0" euler="0 1.178097 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.0598 0 3.661694e-18" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 -0.02288447" mass="0" euler="0 1.963495 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 -0.04228499" mass="0" euler="0 2.356194 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 -0.055248" mass="0" euler="0 2.748894 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="7.323388e-18 0 -0.0598" mass="0" euler="0 3.141593 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 -0.055248" mass="0" euler="0 3.534292 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 -0.04228499" mass="0" euler="0 3.926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 -0.02288447" mass="0" euler="0 4.31969 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.0598 0 -1.098508e-17" mass="0" euler="0 4.712389 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 0.02288447" mass="0" euler="0 5.105088 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 0.04228499" mass="0" euler="0 5.497787 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 0.055248" mass="0" euler="0 5.890486 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="cylinder" material="ra_tread" pos="0 0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_tread" pos="0 -0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 -0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 -0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 -0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 -0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 -0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 -0.029 0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 -0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 -0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="3.061617e-18 -0.029 -0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 -0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 -0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+        </body>
+      </body>
+      <body name="rr_fork" pos="-0.194 -0.169 0.1355">
+        <joint name="rr_steering_joint" axis="0 0 1" range="-3.141593 3.141593" />
+        <geom type="cylinder" material="ra_lid" pos="0 0 -0.004" mass="0.48" euler="0 0 0" size="0.045 0.008" />
+        <geom type="box" material="ra_rim" pos="0 0.034 -0.045" mass="0" contype="0" conaffinity="0" size="0.018 0.006 0.041" />
+        <geom type="cylinder" material="ra_belt" pos="0 0.049 -0.075" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.023 0.017" />
+        <body name="rr_wheel" pos="0 0 -0.075">
+          <joint name="rr_wheel_joint" axis="0 1 0" />
+          <geom type="cylinder" material="ra_seal" pos="0 0 0" mass="0.74" euler="1.570796 0 0" size="0.0605 0.0225" />
+          <geom type="box" material="ra_tread" pos="0 0 0.0598" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 0.055248" mass="0" euler="0 0.3926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 0.04228499" mass="0" euler="0 0.7853982 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 0.02288447" mass="0" euler="0 1.178097 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.0598 0 3.661694e-18" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 -0.02288447" mass="0" euler="0 1.963495 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 -0.04228499" mass="0" euler="0 2.356194 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 -0.055248" mass="0" euler="0 2.748894 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="7.323388e-18 0 -0.0598" mass="0" euler="0 3.141593 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 -0.055248" mass="0" euler="0 3.534292 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 -0.04228499" mass="0" euler="0 3.926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 -0.02288447" mass="0" euler="0 4.31969 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.0598 0 -1.098508e-17" mass="0" euler="0 4.712389 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 0.02288447" mass="0" euler="0 5.105088 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 0.04228499" mass="0" euler="0 5.497787 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 0.055248" mass="0" euler="0 5.890486 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="cylinder" material="ra_tread" pos="0 0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_tread" pos="0 -0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 -0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 -0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 -0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 -0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 -0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 -0.029 0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 -0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 -0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="3.061617e-18 -0.029 -0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 -0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 -0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+        </body>
+      </body>
+      <body name="rl_fork" pos="-0.194 0.169 0.1355">
+        <joint name="rl_steering_joint" axis="0 0 1" range="-3.141593 3.141593" />
+        <geom type="cylinder" material="ra_lid" pos="0 0 -0.004" mass="0.48" euler="0 0 0" size="0.045 0.008" />
+        <geom type="box" material="ra_rim" pos="0 -0.034 -0.045" mass="0" contype="0" conaffinity="0" size="0.018 0.006 0.041" />
+        <geom type="cylinder" material="ra_belt" pos="0 -0.049 -0.075" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.023 0.017" />
+        <body name="rl_wheel" pos="0 0 -0.075">
+          <joint name="rl_wheel_joint" axis="0 1 0" />
+          <geom type="cylinder" material="ra_seal" pos="0 0 0" mass="0.74" euler="1.570796 0 0" size="0.0605 0.0225" />
+          <geom type="box" material="ra_tread" pos="0 0 0.0598" mass="0" euler="0 0 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 0.055248" mass="0" euler="0 0.3926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 0.04228499" mass="0" euler="0 0.7853982 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 0.02288447" mass="0" euler="0 1.178097 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.0598 0 3.661694e-18" mass="0" euler="0 1.570796 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.055248 0 -0.02288447" mass="0" euler="0 1.963495 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.04228499 0 -0.04228499" mass="0" euler="0 2.356194 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="0.02288447 0 -0.055248" mass="0" euler="0 2.748894 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="7.323388e-18 0 -0.0598" mass="0" euler="0 3.141593 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 -0.055248" mass="0" euler="0 3.534292 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 -0.04228499" mass="0" euler="0 3.926991 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 -0.02288447" mass="0" euler="0 4.31969 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.0598 0 -1.098508e-17" mass="0" euler="0 4.712389 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.055248 0 0.02288447" mass="0" euler="0 5.105088 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.04228499 0 0.04228499" mass="0" euler="0 5.497787 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="box" material="ra_tread" pos="-0.02288447 0 0.055248" mass="0" euler="0 5.890486 0" contype="0" conaffinity="0" size="0.007 0.021 0.00075" />
+          <geom type="cylinder" material="ra_tread" pos="0 -0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 -0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 -0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 -0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 -0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 -0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_tread" pos="0 0.022 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.054 0.002" />
+          <geom type="cylinder" material="ra_seal" pos="0 0.024 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.043 0.002" />
+          <geom type="cylinder" material="ra_rim" pos="0 0.025 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.039 0.002" />
+          <geom type="cylinder" material="ra_lid" pos="0 0.027 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.033 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 0.028 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.017 0.002" />
+          <geom type="cylinder" material="ra_belt" pos="0 0.03 0" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.01 0.001" />
+          <geom type="cylinder" material="ra_silver" pos="0 0.029 0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="0.02165064 0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="3.061617e-18 0.029 -0.025" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 0.029 -0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+          <geom type="cylinder" material="ra_silver" pos="-0.02165064 0.029 0.0125" mass="0" euler="1.570796 0 0" contype="0" conaffinity="0" size="0.0034 0.0017" />
+        </body>
+      </body>
+      <body name="elevator_base_link" pos="0 0 0">
+        <geom type="box" material="lift_metal" pos="0 0 0.246" size="0.141 0.115 0.006" mass="1.8" name="lift_foot" />
+        <geom type="box" material="lift_steel" pos="0 0 0.255" size="0.089 0.087 0.003" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="-0.058 0 0.392" size="0.009 0.067 0.134" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.056 0 0.532" size="0.014 0.07 0.006" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.125 -0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.053 -0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.053 -0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.125 -0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.107 -0.074 0.345" size="0.007 0.007 0.098" euler="0 .454 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.108 -0.074 0.258" size="0.054 0.009 0.006" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.058 -0.074 0.35" size="0.009 0.007 0.089" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.058 -0.082 0.277" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.058 -0.082 0.396" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.058 -0.082 0.421" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 -0.052 0.29" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 -0.052 0.358" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 -0.052 0.426" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 -0.052 0.494" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.125 0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.053 0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.053 0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.125 0.101 0.253" size="0.005 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.107 0.074 0.345" size="0.007 0.007 0.098" euler="0 .454 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.108 0.074 0.258" size="0.054 0.009 0.006" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.058 0.074 0.35" size="0.009 0.007 0.089" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.058 0.082 0.277" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.058 0.082 0.396" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.058 0.082 0.421" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 0.052 0.29" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 0.052 0.358" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 0.052 0.426" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.068 0.052 0.494" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.023 -0.165 0.302" size="0.139 0.049 0.062" mass="1.6" name="lift_cabinet" />
+        <geom type="box" material="lift_seal" pos="-0.023 -0.165 0.365" size="0.138 0.048 0.0013" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="-0.023 -0.165 0.368" size="0.139 0.049 0.002" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.023 -0.214 0.302" size="0.132 0.001 0.055" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="-0.023 -0.215 0.302" size="0.131 0.0008 0.054" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.146 -0.202 0.3706" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.146 -0.128 0.3706" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.146 -0.216 0.256" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.146 -0.216 0.348" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.1 -0.202 0.3706" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.1 -0.128 0.3706" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.1 -0.216 0.256" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.1 -0.216 0.348" size="0.0035 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.115 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.105 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.095 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.085 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.075 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.065 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.055 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.045 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.035 -0.216 0.308" size="0.002 0.0006 0.026" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="0.059 -0.216 0.291" size="0.03 0.001 0.016" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_edge" pos="0.044 -0.218 0.291" size="0.009 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_seal" pos="0.044 -0.22 0.291" size="0.006 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_edge" pos="0.074 -0.218 0.291" size="0.009 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_seal" pos="0.074 -0.22 0.291" size="0.006 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="0.001 0 0.758" size="0.037 0.06 0.5" name="lift_column" mass="5.2" />
+        <geom type="box" material="lift_metal" pos="0.001 0 0.758" size="0.044 0.053 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_metal" pos="-0.036 -0.053 0.758" size="0.007 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_metal" pos="0.038 -0.053 0.758" size="0.007 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.026 -0.06 0.758" size="0.0022 0.00045 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="-0.023 -0.06 0.758" size="0.0008 0.00065 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="0.024 -0.06 0.758" size="0.0022 0.00045 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="0.027 -0.06 0.758" size="0.0008 0.00065 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.043 -0.034 0.758" size="0.0006 0.002 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="0.045 -0.043 0.754" size="0.0015 0.01 0.486" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="0.0495 -0.043 0.754" size="0.003 0.0065 0.486" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.295" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.39" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.485" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.58" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.675" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.77" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.865" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 0.96" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 1.055" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 -0.043 1.15" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_metal" pos="-0.036 0.053 0.758" size="0.007 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_metal" pos="0.038 0.053 0.758" size="0.007 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.026 0.06 0.758" size="0.0022 0.00045 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="-0.023 0.06 0.758" size="0.0008 0.00065 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="0.024 0.06 0.758" size="0.0022 0.00045 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="0.027 0.06 0.758" size="0.0008 0.00065 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.043 0.034 0.758" size="0.0006 0.002 0.5" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="0.045 0.043 0.754" size="0.0015 0.01 0.486" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_edge" pos="0.0495 0.043 0.754" size="0.003 0.0065 0.486" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.295" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.39" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.485" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.58" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.675" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.77" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.865" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 0.96" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 1.055" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.052 0.043 1.15" size="0.0026 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="0.045 0 0.755" size="0.001 0.027 0.49" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="0.046 0 0.755" size="0.00055 0.024 0.49" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_seal" pos="-0.047 -0.046 0.9" size="0.004 0.374" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.048 -0.046 0.553" size="0.006 0.008 0.004" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.048 -0.046 0.857" size="0.006 0.008 0.004" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.048 -0.046 1.218" size="0.006 0.008 0.004" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="0.001 0 1.259" size="0.045 0.06 0.002" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="0.001 0 1.265" size="0.046 0.06 0.004" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.035 -0.05 1.27" size="0.0042 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="-0.035 0.05 1.27" size="0.0042 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.037 -0.05 1.27" size="0.0042 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.037 0.05 1.27" size="0.0042 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.001 0 1.273" size="0.029 0.004" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_edge" pos="0.001 0 1.298" size="0.026 0.021" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_steel" pos="0.001 0 1.321" size="0.031 0.003" mass="0" contype="0" conaffinity="0" />
+        <geom type="cylinder" material="lift_metal" pos="0.001 0 1.338" size="0.03 0.014" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="0.001 0 1.354" size="0.03 0.03 0.002" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_metal" pos="0.001 0 1.407" size="0.03 0.03 0.051" mass=".62" />
+        <geom type="box" material="lift_seal" pos="0.001 0 1.46" size="0.03 0.03 0.002" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.029 -0.024 1.407" size="0.001 0.002 0.05" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_steel" pos="-0.029 0.024 1.407" size="0.001 0.002 0.05" mass="0" contype="0" conaffinity="0" />
+        <geom type="box" material="lift_seal" pos="-0.034 0 1.37" size="0.005 0.01 0.009" mass="0" contype="0" conaffinity="0" />
+        <geom type="capsule" material="lift_seal" size=".0038" fromto="-0.034 0 1.37 -0.05 -0.011 1.35" mass="0" contype="0" conaffinity="0" />
+        <geom type="capsule" material="lift_seal" size=".0038" fromto="-0.05 -0.011 1.35 -0.051 -0.031 1.282" mass="0" contype="0" conaffinity="0" />
+        <geom type="capsule" material="lift_seal" size=".0038" fromto="-0.051 -0.031 1.282 -0.047 -0.046 1.274" mass="0" contype="0" conaffinity="0" />
+        <body name="carriage" pos=".064596 0 .95125" gravcomp="1">
+          <joint name="elevator_joint" type="slide" axis="0 0 1" range=".60 .80" damping="55" ref=".60" />
+          <geom type="box" material="lift_metal" pos="-0.006 0 0" size="0.006 0.065 0.061" mass=".65" name="lift_slide" />
+          <geom type="box" material="lift_steel" pos="0.045 0 0" size="0.045 0.025 0.053" mass=".85" name="lift_saddle" />
+          <geom type="box" material="lift_edge" pos="0.045 -0.028 0" size="0.045 0.003 0.061" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_metal" pos="0.085 -0.019 0" size="0.005 0.005 0.059" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_seal" pos="0.046 -0.018 0.053" size="0.024 0.004 0.001" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.001 -0.055 -0.048" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.091 -0.019 -0.048" size="0.0036 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.001 -0.055 0" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.091 -0.019 0" size="0.0036 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.001 -0.055 0.048" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.091 -0.019 0.048" size="0.0036 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.007 -0.019 0.0595" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.082 -0.019 0.0595" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_edge" pos="0.045 0.028 0" size="0.045 0.003 0.061" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_metal" pos="0.085 0.019 0" size="0.005 0.005 0.059" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_seal" pos="0.046 0.018 0.053" size="0.024 0.004 0.001" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.001 0.055 -0.048" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.091 0.019 -0.048" size="0.0036 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.001 0.055 0" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.091 0.019 0" size="0.0036 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.001 0.055 0.048" size="0.0035 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.091 0.019 0.048" size="0.0036 0.00115" euler="0 1.570796 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.007 0.019 0.0595" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="0.082 0.019 0.0595" size="0.0035 0.00115" euler="0 0 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_steel" pos="-0.043 0.069 0" size="0.049 0.004 0.014" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_metal" pos="-0.092 0.064 0" size="0.004 0.007 0.013" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_steel" pos="-0.087 0.074 0" size="0.004 0.00115" euler="1.570796 0 0" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_steel" pos="0.066 0 0.063" size="0.029 0.022 0.003" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_seal" pos="0.082 0 0.079" size="0.004 0.022 0.015" mass="0" contype="0" conaffinity="0" />
+          <geom type="box" material="lift_steel" pos="0.091 0 0.071" size="0.012 0.017 0.003" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_edge" pos="0.051 -0.014 0.067" size="0.003 0.0017" mass="0" contype="0" conaffinity="0" />
+          <geom type="cylinder" material="lift_edge" pos="0.051 0.014 0.067" size="0.003 0.0017" mass="0" contype="0" conaffinity="0" />
+          <geom type="capsule" fromto=".089 .028 .087 .059 .047 .067" size=".0029" mass="0" material="lift_seal" contype="0" conaffinity="0" />
+          <body name="chest_d435_mount" pos=".104 0 .087" euler="0 0.26179938779915 0">
+            <geom type="box" material="lift_edge" pos="0 0 0" size="0.0115 0.033 0.0125" mass="0" contype="0" conaffinity="0" />
+            <geom type="cylinder" material="lift_edge" pos="0 -0.033 0" size="0.0125 0.0115" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_edge" pos="0 0.033 0" size="0.0125 0.0115" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="box" material="lift_seal" pos="0.0116 0 0" size="0.0009 0.033 0.0112" mass="0" contype="0" conaffinity="0" />
+            <geom type="cylinder" material="lift_seal" pos="0.0116 -0.033 0" size="0.0112 0.0009" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_seal" pos="0.0116 0.033 0" size="0.0112 0.0009" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_steel" pos="0.0126 -0.033 0" size="0.0057 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_optic" pos="0.0131 -0.033 0" size="0.004446 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_steel" pos="0.0126 -0.017 0" size="0.0047 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_optic" pos="0.0131 -0.017 0" size="0.0036660000000000004 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_steel" pos="0.0126 0 0" size="0.0036 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_optic" pos="0.0131 0 0" size="0.002808 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_steel" pos="0.0126 0.017 0" size="0.0016 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_optic" pos="0.0131 0.017 0" size="0.0012480000000000002 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_steel" pos="0.0126 0.033 0" size="0.0057 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <geom type="cylinder" material="lift_optic" pos="0.0131 0.033 0" size="0.004446 0.0004" mass="0" contype="0" conaffinity="0" euler="0 1.57079632679 0" />
+            <camera name="chest_d435" pos=".015 -.017 0" xyaxes="0 -1 0 0 0 1" fovy="58" />
+          </body>
+          <body name="openarm_left_link0" pos="0.05 0.031 0" euler="-1.57079633 0 0" gravcomp="1">
+            <geom type="mesh" mesh="link0_alloy_mirror" pos="0 0 0" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+            <geom type="mesh" mesh="link0_black_mirror" pos="0 0 0" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+            <geom type="mesh" mesh="link0_ivory_mirror" pos="0 0 0" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+            <geom type="cylinder" pos="0 0 0.031" size="0.046 0.029" mass="0.33" group="3" rgba=".2 .4 .6 0" />
+            <body name="openarm_left_link1" pos="0 0 0.0625" euler="0 0 0" gravcomp="1">
+              <joint name="openarm_left_joint1" axis="0 0 1" range="-3.49 1.3963" ref="0" damping="0.95" />
+              <geom type="mesh" mesh="link1_alloy_mirror" pos="0 0 -0.0625" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+              <geom type="mesh" mesh="link1_black_mirror" pos="0 0 -0.0625" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+              <geom type="mesh" mesh="link1_ivory_mirror" pos="0 0 -0.0625" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+              <geom type="capsule" pos="0 0 0.046" size="0.045 0.019" mass="0.4" group="3" rgba=".2 .4 .6 0" />
+              <body name="openarm_left_link2" pos="-0.0301 0 0.06" euler="-1.57079633 0 0" gravcomp="1">
+                <joint name="openarm_left_joint2" axis="-1 0 0" range="-3.31613 0.17453" ref="0" damping="0.95" />
+                <geom type="mesh" mesh="link2_alloy_mirror" pos="0.0301 0 -0.1225" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                <geom type="mesh" mesh="link2_black_mirror" pos="0.0301 0 -0.1225" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                <geom type="mesh" mesh="link2_ivory_mirror" pos="0.0301 0 -0.1225" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                <geom type="capsule" pos="0.027 0 0.023" size="0.04 0.018" mass="0.38" group="3" rgba=".2 .4 .6 0" />
+                <body name="openarm_left_link3" pos="0.0301 0 0.06625" euler="0 0 0" gravcomp="1">
+                  <joint name="openarm_left_joint3" axis="0 0 1" range="-1.5708 1.5708" ref="0" damping="0.95" />
+                  <geom type="mesh" mesh="link3_alloy" pos="0 0 -0.18875" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                  <geom type="mesh" mesh="link3_black" pos="0 0 -0.18875" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                  <geom type="mesh" mesh="link3_ivory" pos="0 0 -0.18875" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                  <geom type="mesh" mesh="link3_steel" pos="0 0 -0.18875" euler="0 0 0" material="steel" mass="0" contype="0" conaffinity="0" />
+                  <geom type="capsule" pos="-0.003 0 0.09" size="0.037 0.057" mass="0.41" group="3" rgba=".2 .4 .6 0" />
+                  <body name="openarm_left_link4" pos="0 0.0315 0.15375" euler="0 0.3 0" gravcomp="1">
+                    <joint name="openarm_left_joint4" axis="0 1 0" range="0.3 2.44346" ref="0.3" damping="0.95" />
+                    <geom type="mesh" mesh="link4_alloy" pos="0 -0.0315 -0.3425" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                    <geom type="mesh" mesh="link4_black" pos="0 -0.0315 -0.3425" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                    <geom type="mesh" mesh="link4_ivory" pos="0 -0.0315 -0.3425" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                    <geom type="capsule" pos="0 -0.032 0.039" size="0.035 0.033" mass="0.31" group="3" rgba=".2 .4 .6 0" />
+                    <body name="openarm_left_link5" pos="0 -0.0315 0.0955" euler="0 0 0" gravcomp="1">
+                      <joint name="openarm_left_joint5" axis="0 0 1" range="-1.5708 1.5708" ref="0" damping="0.95" />
+                      <geom type="mesh" mesh="link5_alloy_mirror" pos="0 0 -0.438" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                      <geom type="mesh" mesh="link5_black_mirror" pos="0 0 -0.438" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                      <geom type="mesh" mesh="link5_ivory_mirror" pos="0 0 -0.438" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                      <geom type="capsule" pos="0 0 0.06" size="0.036 0.035" mass="0.28" group="3" rgba=".2 .4 .6 0" />
+                      <body name="openarm_left_link6" pos="0.0375 0 0.1205" euler="0 0 0" gravcomp="1">
+                        <joint name="openarm_left_joint6" axis="1 0 0" range="-0.7854 0.7854" ref="0" damping="0.95" />
+                        <geom type="mesh" mesh="link6_alloy_mirror" pos="-0.0375 0 -0.5585" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                        <geom type="mesh" mesh="link6_black_mirror" pos="-0.0375 0 -0.5585" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                        <geom type="mesh" mesh="link6_ivory_mirror" pos="-0.0375 0 -0.5585" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                        <geom type="capsule" pos="-0.037 0 0" size="0.031 0.005" mass="0.15" group="3" rgba=".2 .4 .6 0" />
+                        <body name="openarm_left_link7" pos="-0.0375 0 0" euler="0 0 0" gravcomp="1">
+                          <joint name="openarm_left_joint7" axis="0 -1 0" range="-1.5708 1.5708" ref="0" damping="0.95" />
+                          <geom type="mesh" mesh="link7_alloy_mirror" pos="0 0 -0.5585" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                          <geom type="mesh" mesh="link7_black_mirror" pos="0 0 -0.5585" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                          <geom type="mesh" mesh="link7_ivory_mirror" pos="0 0 -0.5585" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                          <geom type="capsule" pos="0 0 0.042" size="0.028 0.028" mass="0.22" group="3" rgba=".2 .4 .6 0" />
+                          <body name="openarm_left_hand" pos="0 0 0.1001" gravcomp="1">
+                            <geom type="mesh" mesh="hand_alloy" pos="0 0 -0.6586" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                            <geom type="mesh" mesh="hand_steel" pos="0 0 -0.6586" euler="0 0 0" material="steel" mass="0" contype="0" conaffinity="0" />
+                            <geom type="box" pos="0 0 0.005" size="0.029 0.084 0.015" mass="0.16" group="3" rgba=".2 .4 .6 0" />
+                            <geom type="box" pos="0.034 0 -0.031" size="0.008 0.02 0.016" material="steel" mass="0" contype="0" conaffinity="0" />
+                            <geom type="box" pos="0.044 0 -0.031" size="0.009 0.021 0.012" material="black" mass="0" contype="0" conaffinity="0" />
+                            <geom type="cylinder" pos="0.054 -0.013 -0.031" size="0.005 0.001" material="lens" mass="0" contype="0" conaffinity="0" euler="0 1.57079633 0" />
+                            <geom type="cylinder" pos="0.054 0.013 -0.031" size="0.005 0.001" material="lens" mass="0" contype="0" conaffinity="0" euler="0 1.57079633 0" />
+                            <camera name="left_wrist" pos="0.056 0 -0.031" xyaxes="0 -1 0 -.6 0 -.8" fovy="65" />
+                            <site name="openarm_left_hand_tcp_site" size="0.004" rgba="0 .5 .9 0" pos="0 0 0.08" />
+                            <body name="openarm_left_right_finger" pos="0 -0.006 0.015" gravcomp="1">
+                              <joint name="openarm_left_finger_joint1" type="slide" axis="0 -1 0" range="0 0.044" />
+                              <geom type="mesh" mesh="finger_alloy" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="alloy" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_black" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="black" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_ivory" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="ivory" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_steel" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="steel" mass="0" contype="0" conaffinity="0" />
+                              <geom type="box" pos="0 -0.006 0.045" size="0.013 0.007 0.043" mass="0.03" group="3" rgba=".2 .4 .6 0" />
+                            </body>
+                            <body name="openarm_left_left_finger" pos="0 0.006 0.015" gravcomp="1">
+                              <joint name="openarm_left_finger_joint2" type="slide" axis="0 1 0" range="0 0.044" />
+                              <geom type="mesh" mesh="finger_alloy" pos="0 -0.05 -0.673001" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_black" pos="0 -0.05 -0.673001" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_ivory" pos="0 -0.05 -0.673001" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_steel" pos="0 -0.05 -0.673001" euler="0 0 0" material="steel" mass="0" contype="0" conaffinity="0" />
+                              <geom type="box" pos="0 0.006 0.045" size="0.013 0.007 0.043" mass="0.03" group="3" rgba=".2 .4 .6 0" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="openarm_right_link0" pos="0.05 -0.031 0" euler="1.57079633 0 0" gravcomp="1">
+            <geom type="mesh" mesh="link0_alloy" pos="0 0 0" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+            <geom type="mesh" mesh="link0_black" pos="0 0 0" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+            <geom type="mesh" mesh="link0_ivory" pos="0 0 0" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+            <geom type="cylinder" pos="0 0 0.031" size="0.046 0.029" mass="0.33" group="3" rgba=".2 .4 .6 0" />
+            <body name="openarm_right_link1" pos="0 0 0.0625" euler="0 0 0" gravcomp="1">
+              <joint name="openarm_right_joint1" axis="0 0 1" range="-1.3963 3.49" ref="0" damping="0.95" />
+              <geom type="mesh" mesh="link1_alloy" pos="0 0 -0.0625" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+              <geom type="mesh" mesh="link1_black" pos="0 0 -0.0625" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+              <geom type="mesh" mesh="link1_ivory" pos="0 0 -0.0625" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+              <geom type="capsule" pos="0 0 0.046" size="0.045 0.019" mass="0.4" group="3" rgba=".2 .4 .6 0" />
+              <body name="openarm_right_link2" pos="-0.0301 0 0.06" euler="1.57079633 0 0" gravcomp="1">
+                <joint name="openarm_right_joint2" axis="-1 0 0" range="-0.17453 3.31613" ref="0" damping="0.95" />
+                <geom type="mesh" mesh="link2_alloy" pos="0.0301 0 -0.1225" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                <geom type="mesh" mesh="link2_black" pos="0.0301 0 -0.1225" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                <geom type="mesh" mesh="link2_ivory" pos="0.0301 0 -0.1225" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                <geom type="capsule" pos="0.027 0 0.023" size="0.04 0.018" mass="0.38" group="3" rgba=".2 .4 .6 0" />
+                <body name="openarm_right_link3" pos="0.0301 0 0.06625" euler="0 0 0" gravcomp="1">
+                  <joint name="openarm_right_joint3" axis="0 0 1" range="-1.5708 1.5708" ref="0" damping="0.95" />
+                  <geom type="mesh" mesh="link3_alloy" pos="0 0 -0.18875" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                  <geom type="mesh" mesh="link3_black" pos="0 0 -0.18875" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                  <geom type="mesh" mesh="link3_ivory" pos="0 0 -0.18875" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                  <geom type="mesh" mesh="link3_steel" pos="0 0 -0.18875" euler="0 0 0" material="steel" mass="0" contype="0" conaffinity="0" />
+                  <geom type="capsule" pos="-0.003 0 0.09" size="0.037 0.057" mass="0.41" group="3" rgba=".2 .4 .6 0" />
+                  <body name="openarm_right_link4" pos="0 0.0315 0.15375" euler="0 0.3 0" gravcomp="1">
+                    <joint name="openarm_right_joint4" axis="0 1 0" range="0.3 2.44346" ref="0.3" damping="0.95" />
+                    <geom type="mesh" mesh="link4_alloy" pos="0 -0.0315 -0.3425" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                    <geom type="mesh" mesh="link4_black" pos="0 -0.0315 -0.3425" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                    <geom type="mesh" mesh="link4_ivory" pos="0 -0.0315 -0.3425" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                    <geom type="capsule" pos="0 -0.032 0.039" size="0.035 0.033" mass="0.31" group="3" rgba=".2 .4 .6 0" />
+                    <body name="openarm_right_link5" pos="0 -0.0315 0.0955" euler="0 0 0" gravcomp="1">
+                      <joint name="openarm_right_joint5" axis="0 0 1" range="-1.5708 1.5708" ref="0" damping="0.95" />
+                      <geom type="mesh" mesh="link5_alloy" pos="0 0 -0.438" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                      <geom type="mesh" mesh="link5_black" pos="0 0 -0.438" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                      <geom type="mesh" mesh="link5_ivory" pos="0 0 -0.438" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                      <geom type="capsule" pos="0 0 0.06" size="0.036 0.035" mass="0.28" group="3" rgba=".2 .4 .6 0" />
+                      <body name="openarm_right_link6" pos="0.0375 0 0.1205" euler="0 0 0" gravcomp="1">
+                        <joint name="openarm_right_joint6" axis="1 0 0" range="-0.7854 0.7854" ref="0" damping="0.95" />
+                        <geom type="mesh" mesh="link6_alloy" pos="-0.0375 0 -0.5585" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                        <geom type="mesh" mesh="link6_black" pos="-0.0375 0 -0.5585" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                        <geom type="mesh" mesh="link6_ivory" pos="-0.0375 0 -0.5585" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                        <geom type="capsule" pos="-0.037 0 0" size="0.031 0.005" mass="0.15" group="3" rgba=".2 .4 .6 0" />
+                        <body name="openarm_right_link7" pos="-0.0375 0 0" euler="0 0 0" gravcomp="1">
+                          <joint name="openarm_right_joint7" axis="0 1 0" range="-1.5708 1.5708" ref="0" damping="0.95" />
+                          <geom type="mesh" mesh="link7_alloy" pos="0 0 -0.5585" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                          <geom type="mesh" mesh="link7_black" pos="0 0 -0.5585" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                          <geom type="mesh" mesh="link7_ivory" pos="0 0 -0.5585" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                          <geom type="capsule" pos="0 0 0.042" size="0.028 0.028" mass="0.22" group="3" rgba=".2 .4 .6 0" />
+                          <body name="openarm_right_hand" pos="0 0 0.1001" gravcomp="1">
+                            <geom type="mesh" mesh="hand_alloy" pos="0 0 -0.6586" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                            <geom type="mesh" mesh="hand_steel" pos="0 0 -0.6586" euler="0 0 0" material="steel" mass="0" contype="0" conaffinity="0" />
+                            <geom type="box" pos="0 0 0.005" size="0.029 0.084 0.015" mass="0.16" group="3" rgba=".2 .4 .6 0" />
+                            <geom type="box" pos="0.034 0 -0.031" size="0.008 0.02 0.016" material="steel" mass="0" contype="0" conaffinity="0" />
+                            <geom type="box" pos="0.044 0 -0.031" size="0.009 0.021 0.012" material="black" mass="0" contype="0" conaffinity="0" />
+                            <geom type="cylinder" pos="0.054 -0.013 -0.031" size="0.005 0.001" material="lens" mass="0" contype="0" conaffinity="0" euler="0 1.57079633 0" />
+                            <geom type="cylinder" pos="0.054 0.013 -0.031" size="0.005 0.001" material="lens" mass="0" contype="0" conaffinity="0" euler="0 1.57079633 0" />
+                            <camera name="right_wrist" pos="0.056 0 -0.031" xyaxes="0 -1 0 -.6 0 -.8" fovy="65" />
+                            <site name="openarm_right_hand_tcp_site" size="0.004" rgba="0 .5 .9 0" pos="0 0 0.08" />
+                            <body name="openarm_right_right_finger" pos="0 -0.006 0.015" gravcomp="1">
+                              <joint name="openarm_right_finger_joint1" type="slide" axis="0 -1 0" range="0 0.044" />
+                              <geom type="mesh" mesh="finger_alloy" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="alloy" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_black" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="black" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_ivory" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="ivory" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_steel" pos="0 0.05 -0.673001" euler="0 0 3.14159265" material="steel" mass="0" contype="0" conaffinity="0" />
+                              <geom type="box" pos="0 -0.006 0.045" size="0.013 0.007 0.043" mass="0.03" group="3" rgba=".2 .4 .6 0" />
+                            </body>
+                            <body name="openarm_right_left_finger" pos="0 0.006 0.015" gravcomp="1">
+                              <joint name="openarm_right_finger_joint2" type="slide" axis="0 1 0" range="0 0.044" />
+                              <geom type="mesh" mesh="finger_alloy" pos="0 -0.05 -0.673001" euler="0 0 0" material="alloy" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_black" pos="0 -0.05 -0.673001" euler="0 0 0" material="black" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_ivory" pos="0 -0.05 -0.673001" euler="0 0 0" material="ivory" mass="0" contype="0" conaffinity="0" />
+                              <geom type="mesh" mesh="finger_steel" pos="0 -0.05 -0.673001" euler="0 0 0" material="steel" mass="0" contype="0" conaffinity="0" />
+                              <geom type="box" pos="0 0.006 0.045" size="0.013 0.007 0.043" mass="0.03" group="3" rgba=".2 .4 .6 0" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="openarm_left_finger_joint2" joint2="openarm_left_finger_joint1" polycoef="0 1 0 0 0" />
+    <joint joint1="openarm_right_finger_joint2" joint2="openarm_right_finger_joint1" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="drive_fl_steering_joint" joint="fl_steering_joint" kp="8" />
+    <velocity name="drive_fl_wheel_joint" joint="fl_wheel_joint" kv="3" />
+    <position name="drive_fr_steering_joint" joint="fr_steering_joint" kp="8" />
+    <velocity name="drive_fr_wheel_joint" joint="fr_wheel_joint" kv="3" />
+    <position name="drive_rr_steering_joint" joint="rr_steering_joint" kp="8" />
+    <velocity name="drive_rr_wheel_joint" joint="rr_wheel_joint" kv="3" />
+    <position name="drive_rl_steering_joint" joint="rl_steering_joint" kp="8" />
+    <velocity name="drive_rl_wheel_joint" joint="rl_wheel_joint" kv="3" />
+    <position name="drive_elevator_joint" joint="elevator_joint" ctrlrange=".60 .80" kp="480" />
+    <position name="drive_openarm_left_joint1" joint="openarm_left_joint1" kp="34" />
+    <position name="drive_openarm_left_joint2" joint="openarm_left_joint2" kp="34" />
+    <position name="drive_openarm_left_joint3" joint="openarm_left_joint3" kp="34" />
+    <position name="drive_openarm_left_joint4" joint="openarm_left_joint4" ctrlrange=".30 2.44346" kp="34" />
+    <position name="drive_openarm_left_joint5" joint="openarm_left_joint5" kp="34" />
+    <position name="drive_openarm_left_joint6" joint="openarm_left_joint6" kp="34" />
+    <position name="drive_openarm_left_joint7" joint="openarm_left_joint7" kp="34" />
+    <position name="drive_openarm_left_finger_joint1" joint="openarm_left_finger_joint1" kp="45" />
+    <position name="drive_openarm_right_joint1" joint="openarm_right_joint1" kp="34" />
+    <position name="drive_openarm_right_joint2" joint="openarm_right_joint2" kp="34" />
+    <position name="drive_openarm_right_joint3" joint="openarm_right_joint3" kp="34" />
+    <position name="drive_openarm_right_joint4" joint="openarm_right_joint4" ctrlrange=".30 2.44346" kp="34" />
+    <position name="drive_openarm_right_joint5" joint="openarm_right_joint5" kp="34" />
+    <position name="drive_openarm_right_joint6" joint="openarm_right_joint6" kp="34" />
+    <position name="drive_openarm_right_joint7" joint="openarm_right_joint7" kp="34" />
+    <position name="drive_openarm_right_finger_joint1" joint="openarm_right_finger_joint1" kp="45" />
+  </actuator>
+</mujoco>

@@ -1,0 +1,11 @@
+/build/
+/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+*.log
+*.bag
+*.db3
+*.mcap
+/local/
